@@ -26,3 +26,7 @@ jobs:
           base: main
           # Fail the build only on errors; warnings/suggestions are annotated but non-blocking.
           flags: '--fail-level error'
+          # Pinned to the last Shopify CLI this workflow passed with (Oct 2026).
+          # CLI 5.x changed the JSON output and the v2 action crashed at
+          # "Creating GitHub check..." with "e.filter is not a function".
+          version: '4.8.4'
