@@ -65,7 +65,7 @@
         <h1 class="product-page__title">{{ product.title }}</h1>
 
         {%- if product.available -%}
-          <p class="product-page__price">{{ product.price | money_without_trailing_zeros }}</p>
+          <p class="product-page__price" data-product-price>{{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }}</p>
         {%- else -%}
           <p class="product-page__price product-page__price--sold">{{ product.price | money_without_trailing_zeros }}</p>
         {%- endif -%}
@@ -78,7 +78,23 @@
         {%- assign variant = product.selected_or_first_available_variant -%}
         {%- if product.available -%}
           {%- form 'product', product -%}
-            <input type="hidden" name="id" value="{{ variant.id }}">
+            {%- if product.has_only_default_variant -%}
+              <input type="hidden" name="id" value="{{ variant.id }}">
+            {%- else -%}
+              <div class="form-field product-page__variant">
+                <label for="product-variant-{{ section.id }}" class="form-label">{{ product.options.first }}</label>
+                <select id="product-variant-{{ section.id }}" name="id" class="form-select" data-variant-select>
+                  {%- for v in product.variants -%}
+                    <option
+                      value="{{ v.id }}"
+                      data-price="{{ v.price | money_without_trailing_zeros | escape }}"
+                      {% if v.id == variant.id %}selected{% endif %}
+                      {% unless v.available %}disabled{% endunless %}
+                    >{{ v.title | escape }}</option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endif -%}
             <div class="product-page__add-to-cart">
               <button type="submit" class="btn btn--primary btn--full">Add to Cart</button>
             </div>

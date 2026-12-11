@@ -59,6 +59,16 @@
     });
   }
 
+  /* --- Variant Select (e.g. gift card amounts) --- */
+  const variantSelect = document.querySelector('[data-variant-select]');
+  const priceEl = document.querySelector('[data-product-price]');
+  if (variantSelect && priceEl) {
+    variantSelect.addEventListener('change', function() {
+      const opt = variantSelect.options[variantSelect.selectedIndex];
+      if (opt && opt.dataset.price) priceEl.textContent = opt.dataset.price;
+    });
+  }
+
   /* --- Collection Sort --- */
   const sortSelect = document.querySelector('[data-sort-select]');
   if (sortSelect) {
