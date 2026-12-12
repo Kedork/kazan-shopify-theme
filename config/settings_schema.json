@@ -178,6 +178,13 @@
         "content": "With no logo uploaded, the header shows the built-in totem mark and KAZAN STUDIO (light/dark variants follow the Header's scheme). Use the favicon for the browser-tab icon."
       },
       {
+        "type": "text",
+        "id": "wordmark_text",
+        "label": "Wordmark",
+        "info": "The name shown beside the built-in mark in the header (when no logo is uploaded) and in the footer.",
+        "default": "KAZAN STUDIO"
+      },
+      {
         "type": "image_picker",
         "id": "logo",
         "label": "Logo",

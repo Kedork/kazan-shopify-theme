@@ -8,7 +8,7 @@
       <div class="site-footer__brand">
         <div style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px;">
           {%- render 'logo-mark', variant: 'light' -%}
-          <span style="font-family: var(--font-heading); font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--scheme-text);">KAZAN STUDIO</span>
+          <span style="font-family: var(--font-heading); font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--scheme-text);">{{ settings.wordmark_text }}</span>
         </div>
         <p>{{ section.settings.footer_text }}</p>
       </div>
@@ -40,7 +40,7 @@
 
     <div class="site-footer__bottom">
       <span class="site-footer__copyright">
-        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ 'general.footer.rights_reserved' | t }}
       </span>
       <div style="display: flex; gap: 24px;">
         {%- render 'social-icons' -%}

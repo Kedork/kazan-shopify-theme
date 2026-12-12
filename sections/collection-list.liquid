@@ -37,16 +37,18 @@
               {%- endif -%}
             </div>
             <div class="collection-card__overlay">
-              <p class="collection-card__count">{{ collection.products_count }} {{ collection.products_count | pluralize: 'piece', 'pieces' }}</p>
+              <p class="collection-card__count">{{ 'products.piece_count' | t: count: collection.products_count }}</p>
               <h3 class="collection-card__title">{{ collection.title }}</h3>
-              <span class="collection-card__cta">View Collection</span>
+              {%- if section.settings.card_cta != blank -%}
+                <span class="collection-card__cta">{{ section.settings.card_cta }}</span>
+              {%- endif -%}
             </div>
           </a>
         {%- else -%}
           <div class="collection-card" {{ block.shopify_attributes }}>
             <div class="collection-card__image" style="background-color: var(--scheme-hairline);"></div>
             <div class="collection-card__overlay">
-              <h3 class="collection-card__title">Collection</h3>
+              <h3 class="collection-card__title">{{ 'general.placeholders.collection' | t }}</h3>
             </div>
           </div>
         {%- endif -%}
@@ -70,6 +72,12 @@
       "id": "heading",
       "label": "Heading",
       "default": "Collections"
+    },
+    {
+      "type": "text",
+      "id": "card_cta",
+      "label": "Card link text",
+      "default": "View Collection"
     },
     {
       "type": "select",

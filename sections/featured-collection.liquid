@@ -23,7 +23,7 @@
         {%- for i in (1..section.settings.products_to_show) -%}
           <div class="product-card">
             <div class="product-card__image" style="background-color: var(--scheme-hairline);"></div>
-            <h3 class="product-card__title">Sample Product {{ i }}</h3>
+            <h3 class="product-card__title">{{ 'general.placeholders.product' | t: number: i }}</h3>
             <span class="product-card__price">$0.00</span>
           </div>
         {%- endfor -%}
@@ -32,7 +32,7 @@
 
     {%- if section.settings.show_view_all and collection != blank -%}
       <div style="margin-top: 48px;">
-        <a href="{{ collection.url }}" class="btn btn--secondary">View All</a>
+        <a href="{{ collection.url }}" class="btn btn--secondary">{{ section.settings.view_all_label }}</a>
       </div>
     {%- endif -%}
   </div>
@@ -83,6 +83,12 @@
       "id": "show_view_all",
       "label": "Show 'View All' button",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "'View All' button label",
+      "default": "View All"
     },
     {
       "type": "color_scheme",
