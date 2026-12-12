@@ -14,7 +14,7 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "settings": {
-        "show": true,
+        "show": false,
         "label": "On view",
         "text": "<em>The Presidents’ Show</em>, ACS SoCal Chapter, Beato Gallery, BWCA, Ojai, 26 Sep – 8 Nov 2026",
         "link": "/pages/assembly",
@@ -25,7 +25,9 @@
     "header": {
       "type": "header",
       "settings": {
-        "menu": "main-menu"
+        "menu": "main-menu",
+        "scheme": "",
+        "transparent": false
       }
     }
   },
