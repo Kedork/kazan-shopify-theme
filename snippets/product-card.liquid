@@ -14,18 +14,18 @@
   assign badge_mod = ''
   if product.available
     if product.tags contains 'new'
-      assign badge_label = 'New'
+      assign badge_label = 'products.badges.new' | t
       assign badge_mod = 'new'
     elsif product.metafields.custom.edition.value != blank
-      assign badge_label = 'Edition'
+      assign badge_label = 'products.badges.edition' | t
       assign badge_mod = 'edition'
     endif
   else
     if product.tags contains 'no-commission'
-      assign badge_label = 'Sold'
+      assign badge_label = 'products.badges.sold' | t
       assign badge_mod = 'sold'
     else
-      assign badge_label = 'Commission'
+      assign badge_label = 'products.badges.commission' | t
       assign badge_mod = 'commission'
     endif
   endif

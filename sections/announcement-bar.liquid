@@ -63,7 +63,7 @@
     }
   </style>
 
-  <div class="announcement-bar scheme color-{{ section.settings.color_scheme.id }}" role="region" aria-label="Announcement" data-announcement-bar>
+  <div class="announcement-bar scheme color-{{ section.settings.color_scheme.id }}" role="region" aria-label="{{ 'general.accessibility.announcement' | t }}" data-announcement-bar>
     <div class="announcement-bar__inner page-width">
       {%- if section.settings.label != blank -%}
         <p class="eyebrow">{{ section.settings.label }}</p>

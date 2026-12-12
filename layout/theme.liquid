@@ -8,8 +8,9 @@
   <title>
     {%- if page_title -%}
       {{ page_title }}
-      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- assign current_tags_list = current_tags | join: ', ' -%}
+      {%- if current_tags %} &ndash; {{ 'general.meta.tagged' | t: tags: current_tags_list }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     {%- else -%}
       {{ shop.name }}
@@ -135,7 +136,7 @@
 </head>
 
 <body class="template-{{ template.name }}{% if template.suffix %} template-{{ template.name }}-{{ template.suffix }}{% endif %}">
-  <a class="skip-to-content" href="#main">Skip to content</a>
+  <a class="skip-to-content" href="#main">{{ 'general.accessibility.skip_to_content' | t }}</a>
 
   {% sections 'header-group' %}
 

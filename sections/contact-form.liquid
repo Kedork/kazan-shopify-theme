@@ -16,22 +16,23 @@
 
         {%- if section.settings.address != blank -%}
           <div class="contact-detail">
-            <p class="contact-detail__label">Studio</p>
+            <p class="contact-detail__label">{{ 'contact.details.studio' | t }}</p>
             <p>{{ section.settings.address }}</p>
           </div>
         {%- endif -%}
 
         {%- if section.settings.email != blank -%}
           <div class="contact-detail">
-            <p class="contact-detail__label">Email</p>
+            <p class="contact-detail__label">{{ 'contact.details.email' | t }}</p>
             <p><a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></p>
           </div>
         {%- endif -%}
 
         {%- if settings.social_instagram != blank -%}
+          {%- assign instagram_label = 'contact.details.instagram' | t -%}
           <div class="contact-detail">
-            <p class="contact-detail__label">Instagram</p>
-            <p><a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">{{ section.settings.instagram_handle | default: 'Instagram' }}</a></p>
+            <p class="contact-detail__label">{{ 'contact.details.instagram' | t }}</p>
+            <p><a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">{{ section.settings.instagram_handle | default: instagram_label }}</a></p>
           </div>
         {%- endif -%}
       </div>
@@ -39,26 +40,26 @@
       <div class="contact-section__form">
         {%- form 'contact', id: 'contact-form' -%}
           {%- if form.posted_successfully? -%}
-            <p style="color: var(--accent); margin-bottom: 1.5rem;">Thank you for your message. We will be in touch.</p>
+            <p style="color: var(--accent); margin-bottom: 1.5rem;">{{ 'contact.form.success' | t }}</p>
           {%- endif -%}
           {%- if form.errors -%}
-            <p style="color: #c44; margin-bottom: 1.5rem;">Please check the form and try again.</p>
+            <p style="color: #c44; margin-bottom: 1.5rem;">{{ 'contact.form.error' | t }}</p>
           {%- endif -%}
 
           <div class="form-field">
-            <label for="contact-name" class="form-label">Name</label>
+            <label for="contact-name" class="form-label">{{ 'contact.form.name' | t }}</label>
             <input type="text" id="contact-name" name="contact[name]" class="form-input" required>
           </div>
           <div class="form-field">
-            <label for="contact-email" class="form-label">Email</label>
+            <label for="contact-email" class="form-label">{{ 'contact.form.email' | t }}</label>
             <input type="email" id="contact-email" name="contact[email]" class="form-input" required>
           </div>
           <div class="form-field">
-            <label for="contact-message" class="form-label">Message</label>
+            <label for="contact-message" class="form-label">{{ 'contact.form.message' | t }}</label>
             <textarea id="contact-message" name="contact[body]" class="form-textarea" required></textarea>
           </div>
 
-          <button type="submit" class="btn btn--primary btn--full">Send Message</button>
+          <button type="submit" class="btn btn--primary btn--full">{{ 'contact.form.send' | t }}</button>
         {%- endform -%}
       </div>
     </div>

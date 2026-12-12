@@ -1,36 +1,72 @@
 {
   "general": {
     "accessibility": {
-      "skip_to_content": "Skip to content"
+      "skip_to_content": "Skip to content",
+      "main_navigation": "Main navigation",
+      "mobile_navigation": "Mobile navigation",
+      "open_menu": "Open menu",
+      "announcement": "Announcement"
+    },
+    "header": {
+      "cart": "Cart",
+      "cart_with_count": "Cart ({{ items }})"
+    },
+    "footer": {
+      "rights_reserved": "All rights reserved."
+    },
+    "404": {
+      "eyebrow": "404",
+      "title": "Page Not Found",
+      "text": "The page you are looking for does not exist or has been moved.",
+      "button": "Return Home"
+    },
+    "placeholders": {
+      "collection": "Collection",
+      "product": "Sample Product {{ number }}"
+    },
+    "meta": {
+      "tagged": "tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
     }
   },
   "products": {
-    "product": {
-      "add_to_cart": "Add to Cart",
-      "sold_out": "Sold",
-      "inquire": "Inquire"
+    "badges": {
+      "new": "New",
+      "edition": "Edition",
+      "sold": "Sold",
+      "commission": "Commission"
+    },
+    "piece_count": {
+      "one": "{{ count }} piece",
+      "other": "{{ count }} pieces"
     }
   },
-  "collections": {
-    "general": {
-      "no_matches": "No pieces found in this collection."
+  "blocks": {
+    "video": {
+      "default_title": "Video",
+      "play": "Play video: {{ title }}"
     }
   },
   "cart": {
     "general": {
-      "title": "Your Cart",
-      "empty": "Your cart is empty.",
+      "remove": "Remove",
+      "remove_item": "Remove {{ title }}",
       "subtotal": "Subtotal",
-      "checkout": "Checkout",
-      "continue_shopping": "Continue Shopping",
-      "remove": "Remove"
+      "shipping": "Shipping",
+      "shipping_note": "Calculated at checkout",
+      "total": "Total",
+      "checkout": "Checkout"
     }
   },
   "contact": {
+    "details": {
+      "studio": "Studio",
+      "email": "Email",
+      "instagram": "Instagram"
+    },
     "form": {
       "name": "Name",
       "email": "Email",
-      "subject": "Subject",
       "message": "Message",
       "send": "Send Message",
       "success": "Thank you for your message. We will be in touch.",
@@ -39,7 +75,6 @@
   },
   "newsletter": {
     "label": "Email address",
-    "success": "Thank you for subscribing.",
-    "button_label": "Subscribe"
+    "success": "Thank you for subscribing."
   }
 }
