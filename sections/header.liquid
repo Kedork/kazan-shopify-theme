@@ -20,8 +20,31 @@
 >
   <div class="site-header__inner">
     <a href="{{ routes.root_url }}" class="site-header__logo" aria-label="{{ shop.name }}">
-      {%- render 'logo-mark', variant: logo_variant -%}
-      <span class="site-header__wordmark">KAZAN STUDIO</span>
+      {%- comment -%}
+        An uploaded logo replaces the built-in mark and wordmark. The dark-
+        background logo is used wherever the light mark would be, and falls
+        back to the main logo. Width comes from Theme settings > Logo &
+        favicon; the image is requested at 1x and 2x of that width.
+      {%- endcomment -%}
+      {%- liquid
+        assign logo_image = settings.logo
+        if logo_variant == 'light' and settings.logo_inverse != blank
+          assign logo_image = settings.logo_inverse
+        endif
+      -%}
+      {%- if logo_image != blank -%}
+        {%- liquid
+          assign logo_width = settings.logo_max_width | default: 140
+          assign logo_width_2x = logo_width | times: 2
+          assign logo_widths = logo_width | append: ', ' | append: logo_width_2x
+          assign logo_sizes = logo_width | append: 'px'
+          assign logo_alt = logo_image.alt | default: shop.name
+        -%}
+        {{- logo_image | image_url: width: logo_width_2x | image_tag: alt: logo_alt, widths: logo_widths, sizes: logo_sizes, loading: 'eager', class: 'site-header__logo-image' -}}
+      {%- else -%}
+        {%- render 'logo-mark', variant: logo_variant -%}
+        <span class="site-header__wordmark">KAZAN STUDIO</span>
+      {%- endif -%}
     </a>
 
     <nav class="site-header__nav" aria-label="Main navigation">

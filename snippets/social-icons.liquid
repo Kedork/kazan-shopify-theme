@@ -1,0 +1,45 @@
+{%- comment -%}
+  Footer social icons (US-2.3). One link per network that has a URL in
+  Theme settings > Social; networks without one render nothing.
+  Same outline style and size as the original Instagram icon.
+{%- endcomment -%}
+{%- liquid
+  assign networks = 'instagram,tiktok,facebook,pinterest,youtube' | split: ','
+-%}
+{%- for network in networks -%}
+  {%- liquid
+    assign setting_id = 'social_' | append: network
+    assign url = settings[setting_id]
+  -%}
+  {%- if url != blank -%}
+    {%- case network -%}
+      {%- when 'instagram' -%}{%- assign label = 'Instagram' -%}
+      {%- when 'tiktok' -%}{%- assign label = 'TikTok' -%}
+      {%- when 'facebook' -%}{%- assign label = 'Facebook' -%}
+      {%- when 'pinterest' -%}{%- assign label = 'Pinterest' -%}
+      {%- when 'youtube' -%}{%- assign label = 'YouTube' -%}
+    {%- endcase -%}
+    <a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ label }}" style="color: var(--scheme-text); opacity: 0.5;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        {%- case network -%}
+          {%- when 'instagram' -%}
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
+          {%- when 'tiktok' -%}
+            <path d="M13 3v12.5a3.5 3.5 0 1 1-3.5-3.5"/>
+            <path d="M13 3c.4 2.6 2.4 4.6 5 5"/>
+          {%- when 'facebook' -%}
+            <path d="M14.5 22v-8h3l.5-3.5h-3.5V8.3c0-1 .3-1.8 1.8-1.8H18V3.4c-.3 0-1.4-.2-2.7-.2-2.7 0-4.5 1.6-4.5 4.6v2.7H8V14h2.8v8"/>
+          {%- when 'pinterest' -%}
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M11 9.5l-2.5 12"/>
+            <path d="M9.6 15.2c.5.6 1.4 1 2.4 1 3 0 4.8-2.4 4.8-5.2 0-2.7-2.1-4.8-4.8-4.8-3 0-5 2.1-5 4.6 0 1 .3 1.8.9 2.3"/>
+          {%- when 'youtube' -%}
+            <rect x="2" y="5" width="20" height="14" rx="4"/>
+            <path d="M10 9l5 3-5 3z"/>
+        {%- endcase -%}
+      </svg>
+    </a>
+  {%- endif -%}
+{%- endfor -%}
