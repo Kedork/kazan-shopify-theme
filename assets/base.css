@@ -356,7 +356,9 @@ p:last-child {
 }
 
 .site-header__logo img {
-  max-width: var(--logo-max-width);
+  display: block;
+  width: var(--logo-max-width);
+  max-width: 100%;
   height: auto;
 }
 

@@ -175,7 +175,19 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "The header mark is a built-in SVG (light/dark variants) — set its scheme per section in the Header. Use the favicon for the browser-tab icon."
+        "content": "With no logo uploaded, the header shows the built-in totem mark and KAZAN STUDIO (light/dark variants follow the Header's scheme). Use the favicon for the browser-tab icon."
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "Replaces the built-in mark and wordmark in the header. PNG or SVG with a transparent background, at least twice the max width below so it stays sharp. Alt text comes from the image (Content > Files), or the store name."
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_inverse",
+        "label": "Logo on dark backgrounds",
+        "info": "Optional. Used when the Header's scheme is dark or the header sits over the hero. Leave empty to use the logo above everywhere."
       },
       {
         "type": "image_picker",
@@ -187,6 +199,7 @@
         "type": "range",
         "id": "logo_max_width",
         "label": "Logo max width",
+        "info": "Applies to an uploaded logo.",
         "min": 80,
         "max": 240,
         "step": 10,
@@ -203,6 +216,27 @@
         "id": "social_instagram",
         "label": "Instagram URL",
         "info": "Linked from the footer and contact section."
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok URL"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest",
+        "label": "Pinterest URL"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube URL",
+        "info": "The footer shows an icon only for the networks that have a URL."
       },
       {
         "type": "image_picker",

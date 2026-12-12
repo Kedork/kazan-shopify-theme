@@ -31,7 +31,7 @@
         {%- if settings.social_instagram != blank -%}
           <div class="contact-detail">
             <p class="contact-detail__label">Instagram</p>
-            <p><a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">@studio.kazan</a></p>
+            <p><a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">{{ section.settings.instagram_handle | default: 'Instagram' }}</a></p>
           </div>
         {%- endif -%}
       </div>
@@ -97,6 +97,13 @@
       "type": "text",
       "id": "email",
       "label": "Contact email"
+    },
+    {
+      "type": "text",
+      "id": "instagram_handle",
+      "label": "Instagram handle",
+      "info": "Link text for the Instagram URL set in Theme settings > Social.",
+      "default": "@studio.kazan"
     },
     {
       "type": "color_scheme",
