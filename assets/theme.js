@@ -180,7 +180,7 @@
     function openLightbox() {
       if (!lightbox) {
         lightbox = document.createElement('div');
-        lightbox.className = 'lightbox';
+        lightbox.className = 'lightbox color-ink';
         lightbox.setAttribute('role', 'dialog');
         lightbox.setAttribute('aria-modal', 'true');
         lightbox.innerHTML =
