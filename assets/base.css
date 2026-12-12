@@ -245,13 +245,15 @@ p:last-child {
   opacity: 1;
 }
 
+/* The accent button follows its section's scheme: the Link color as the fill,
+   the scheme's Background as the label (Kevork, Oct 2). */
 .btn--accent {
-  background-color: var(--accent);
-  color: var(--warm-white);
+  background-color: var(--scheme-link);
+  color: var(--scheme-bg);
 }
 
 .btn--accent:hover {
-  background-color: var(--clay);
+  background-color: var(--scheme-button-hover);
   opacity: 1;
 }
 
@@ -1719,7 +1721,7 @@ button:focus-visible,
 .form-textarea:focus-visible,
 .form-select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--scheme-label);
   outline-offset: 3px;
 }
 
@@ -1732,7 +1734,8 @@ button:focus-visible,
   align-items: center;
   justify-content: center;
   padding: 6vh 6vw;
-  background-color: var(--charcoal);
+  /* Ink scheme (theme.js adds "color-ink"), so recoloring that scheme recolors it. */
+  background-color: var(--scheme-bg);
   background-image: var(--grain);
   opacity: 0;
   visibility: hidden;
@@ -1762,7 +1765,7 @@ button:focus-visible,
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: var(--sand);
+  color: var(--scheme-text);
   background: none;
   border: none;
   cursor: pointer;
