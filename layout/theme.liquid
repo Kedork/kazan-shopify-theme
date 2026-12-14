@@ -83,10 +83,13 @@
     <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
   {%- endif -%}
 
-  {%- comment -%} Google Fonts: Instrument Serif (display) + Bricolage Grotesque (UI / body) {%- endcomment -%}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:wght@400;600;700;800&display=swap" rel="stylesheet">
+  {%- comment -%}
+    Fonts: Instrument Serif (display) + Bricolage Grotesque (UI / body), hosted
+    in the theme. The two files nearly every page draws first are preloaded.
+  {%- endcomment -%}
+  {{ 'bricolage-grotesque-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  {{ 'instrument-serif-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  {% render 'font-faces' %}
 
   <style>
     :root {

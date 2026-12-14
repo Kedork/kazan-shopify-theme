@@ -33,7 +33,16 @@
       {%- paginate collection.products by 24 -%}
         <div class="grid grid--{{ section.settings.columns }}">
           {%- for product in collection.products -%}
-            {% render 'product-card', product: product, heading_tag: 'h2' %}
+            {%- liquid
+              assign card_priority = ''
+              assign first_row = section.settings.columns | plus: 0
+              if forloop.first
+                assign card_priority = 'high'
+              elsif forloop.index <= first_row
+                assign card_priority = 'eager'
+              endif
+            -%}
+            {% render 'product-card', product: product, heading_tag: 'h2', priority: card_priority %}
           {%- endfor -%}
         </div>
 
