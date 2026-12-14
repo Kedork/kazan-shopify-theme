@@ -208,7 +208,8 @@
       if (lightbox && lightbox.classList.contains('is-open')) {
         lightbox.classList.remove('is-open');
         document.body.style.overflow = '';
-        lightboxTrigger.focus();
+        // After this key event ends, or the Enter that pressed Close would also press the photo.
+        setTimeout(function() { lightboxTrigger.focus(); }, 0);
       }
     }
 
