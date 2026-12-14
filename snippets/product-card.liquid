@@ -34,13 +34,32 @@
 <a href="{{ product.url }}" class="product-card">
   <div class="product-card__image">
     {%- if product.featured_image != blank -%}
-      <img
-        src="{{ product.featured_image | image_url: width: 800 }}"
-        alt="{{ product.featured_image.alt | escape | default: product.title }}"
-        width="{{ product.featured_image.width }}"
-        height="{{ product.featured_image.height }}"
-        loading="lazy"
-      >
+      {%- comment -%}
+        priority: 'high' for the tile most likely to be the page's largest image
+        (fetched first), 'eager' for the rest of the first row, blank = lazy.
+        Grids are 1 column to 600px, 2 to 900px, then 3 or 4.
+      {%- endcomment -%}
+      {%- assign card_alt = product.featured_image.alt | default: product.title -%}
+      {%- liquid
+        assign card_loading = 'lazy'
+        assign card_fetch = 'auto'
+        if priority == 'high'
+          assign card_loading = 'eager'
+          assign card_fetch = 'high'
+        elsif priority == 'eager'
+          assign card_loading = 'eager'
+        endif
+      -%}
+      {{
+        product.featured_image
+        | image_url: width: 1200
+        | image_tag:
+          loading: card_loading,
+          fetchpriority: card_fetch,
+          sizes: '(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw',
+          widths: '300, 400, 600, 800, 1000, 1200',
+          alt: card_alt
+      }}
     {%- endif -%}
     {%- if badge_label != blank -%}
       <span class="product-card__badge product-card__badge--{{ badge_mod }}">{{ badge_label }}</span>
