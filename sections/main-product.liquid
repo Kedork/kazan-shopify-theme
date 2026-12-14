@@ -24,8 +24,9 @@
     <div class="product-page__grid">
       {%- comment -%} Gallery {%- endcomment -%}
       <div class="product-page__gallery">
-        <div class="product-page__main-image" data-main-image>
-          {%- if product.featured_image != blank -%}
+        {%- comment -%} A real button, so the enlarged view opens by keyboard too (US-7.3). {%- endcomment -%}
+        {%- if product.featured_image != blank -%}
+        <button type="button" class="product-page__main-image" data-main-image aria-label="{{ 'general.accessibility.enlarge_image' | t }}" data-close-label="{{ 'general.accessibility.close' | t }}">
             <img
               src="{{ product.featured_image | image_url: width: 1200 }}"
               alt="{{ product.featured_image.alt | escape | default: product.title }}"
@@ -34,8 +35,10 @@
               height="{{ product.featured_image.height }}"
               loading="eager"
             >
-          {%- endif -%}
-        </div>
+        </button>
+        {%- else -%}
+        <div class="product-page__main-image"></div>
+        {%- endif -%}
 
         {%- if product.images.size > 1 -%}
           <div class="product-page__thumbnails">
@@ -106,7 +109,7 @@
             <button class="btn btn--secondary btn--full" disabled style="opacity:0.4;cursor:default">Not Available for Commission</button>
           {%- else -%}
             <button class="btn btn--secondary btn--full commission-toggle" aria-expanded="false" aria-controls="commission-panel">Commission This Piece</button>
-            <div class="commission-panel" id="commission-panel" aria-hidden="true">
+            <div class="commission-panel" id="commission-panel" inert>
               <div class="commission-panel__inner">
                 {%- assign collection_handles = product.collections | map: 'handle' -%}
                 {%- if collection_handles contains 'assembly' -%}

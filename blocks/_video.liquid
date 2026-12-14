@@ -42,6 +42,8 @@
         {%- assign video_aria = '<video aria-label="' | append: title_attr | append: '" ' -%}
         {%- assign video_html = video_html | replace_first: '<video ', video_aria -%}
       {%- endunless -%}
+      {%- comment -%} video_tag's fallback still image (shown only without video support) has no alt; the video's label covers it. {%- endcomment -%}
+      {%- assign video_html = video_html | replace: '<img src=', '<img alt="" src=' -%}
       {{ video_html }}
     {%- elsif link != blank -%}
       <a
