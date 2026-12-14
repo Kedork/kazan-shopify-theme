@@ -1400,7 +1400,8 @@ p:last-child {
   gap: 80px;
 }
 
-.contact-section__info h2 {
+.contact-section__info h2,
+.contact-section__info .h2 {
   margin-bottom: 1.5rem;
 }
 
