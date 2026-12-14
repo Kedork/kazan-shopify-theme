@@ -953,6 +953,11 @@ p:last-child {
 }
 
 .product-page__main-image {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font: inherit;
   aspect-ratio: 3 / 4;
   overflow: hidden;
   background-color: var(--charcoal);
@@ -1725,6 +1730,19 @@ button:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid var(--scheme-label);
   outline-offset: 3px;
+}
+
+/* --- First section clears the fixed header (US-7.3) ---
+   Below 900px the section padding (80px, 60px on phones) is shorter than the
+   fixed header, which covered the first line of these pages. theme.js keeps
+   --header-h at the header's real height; 80px is the fallback without JS. */
+@media (max-width: 900px) {
+  .product-page,
+  .cart-page,
+  .collection-page,
+  #main > .shopify-section:first-child > .collection-list {
+    padding-top: calc(var(--header-h, 80px) + 32px);
+  }
 }
 
 /* --- Product image lightbox (delivers the zoom the cursor promises) --- */

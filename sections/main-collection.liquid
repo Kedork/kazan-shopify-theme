@@ -21,7 +21,7 @@
           {{ 'products.piece_count' | t: count: collection.products_count }}
         </span>
         {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
-        <select class="collection-page__sort" data-sort-select>
+        <select class="collection-page__sort" data-sort-select aria-label="{{ 'general.accessibility.sort_by' | t }}">
           {%- for option in collection.sort_options -%}
             <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>
               {{ option.name }}
@@ -33,7 +33,7 @@
       {%- paginate collection.products by 24 -%}
         <div class="grid grid--{{ section.settings.columns }}">
           {%- for product in collection.products -%}
-            {% render 'product-card', product: product %}
+            {% render 'product-card', product: product, heading_tag: 'h2' %}
           {%- endfor -%}
         </div>
 

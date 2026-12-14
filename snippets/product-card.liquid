@@ -46,6 +46,7 @@
       <span class="product-card__badge product-card__badge--{{ badge_mod }}">{{ badge_label }}</span>
     {%- endif -%}
   </div>
-  <h3 class="product-card__title">{{ product.title }}</h3>
+  {%- assign heading_tag = heading_tag | default: 'h3' -%}
+  <{{ heading_tag }} class="product-card__title">{{ product.title }}</{{ heading_tag }}>
   <span class="product-card__price{% unless product.available %} product-card__price--sold{% endunless %}">{{ product.price | money_without_trailing_zeros }}</span>
 </a>

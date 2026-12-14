@@ -5,7 +5,11 @@
       "main_navigation": "Main navigation",
       "mobile_navigation": "Mobile navigation",
       "open_menu": "Open menu",
-      "announcement": "Announcement"
+      "announcement": "Announcement",
+      "close_menu": "Close menu",
+      "close": "Close",
+      "enlarge_image": "Enlarge image",
+      "sort_by": "Sort by"
     },
     "header": {
       "cart": "Cart",
