@@ -10,20 +10,52 @@
   const mobileNav = document.querySelector('[data-mobile-nav]');
 
   if (mobileToggle && mobileNav) {
+    // While open, Tab cycles between the toggle (now "Close menu") and the
+    // menu's links, Escape closes, and focus goes back to the toggle (US-7.3).
+    const openLabel = mobileToggle.getAttribute('aria-label');
+    const closeLabel = mobileToggle.dataset.closeLabel || openLabel;
+    const navLinks = Array.prototype.slice.call(mobileNav.querySelectorAll('a'));
+
+    function setMenu(open, returnFocus) {
+      mobileNav.classList.toggle('is-open', open);
+      mobileToggle.setAttribute('aria-expanded', open);
+      mobileToggle.setAttribute('aria-label', open ? closeLabel : openLabel);
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open && navLinks[0]) navLinks[0].focus();
+      if (!open && returnFocus) mobileToggle.focus();
+    }
+
     mobileToggle.addEventListener('click', function() {
-      const isOpen = mobileNav.classList.toggle('is-open');
-      mobileToggle.setAttribute('aria-expanded', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
+      setMenu(!mobileNav.classList.contains('is-open'), true);
     });
 
     // Close on link click
-    mobileNav.querySelectorAll('a').forEach(function(link) {
-      link.addEventListener('click', function() {
-        mobileNav.classList.remove('is-open');
-        mobileToggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-      });
+    navLinks.forEach(function(link) {
+      link.addEventListener('click', function() { setMenu(false, false); });
     });
+
+    document.addEventListener('keydown', function(e) {
+      if (!mobileNav.classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
+        setMenu(false, true);
+      } else if (e.key === 'Tab') {
+        const stops = [mobileToggle].concat(navLinks);
+        const i = stops.indexOf(document.activeElement);
+        const next = e.shiftKey ? (i <= 0 ? stops.length - 1 : i - 1) : (i === stops.length - 1 ? 0 : i + 1);
+        e.preventDefault();
+        stops[next].focus();
+      }
+    });
+  }
+
+  /* --- Header height, for pages whose first section must clear the fixed header (US-7.3) --- */
+  const siteHeader = document.querySelector('.site-header');
+  if (siteHeader) {
+    const setHeaderHeight = function() {
+      document.documentElement.style.setProperty('--header-h', siteHeader.offsetHeight + 'px');
+    };
+    setHeaderHeight();
+    if ('ResizeObserver' in window) new ResizeObserver(setHeaderHeight).observe(siteHeader);
   }
 
   /* --- Sticky Header Background --- */
@@ -87,7 +119,8 @@
     commissionToggle.addEventListener('click', function() {
       const isOpen = commissionPanel.classList.toggle('is-open');
       commissionToggle.setAttribute('aria-expanded', isOpen);
-      commissionPanel.setAttribute('aria-hidden', !isOpen);
+      // inert keeps the closed form out of the Tab order and the accessibility tree (US-7.3).
+      commissionPanel.inert = !isOpen;
       if (isOpen) {
         commissionPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
@@ -97,7 +130,7 @@
     if (commissionPanel.querySelector('.commission-success')) {
       commissionPanel.classList.add('is-open');
       commissionToggle.setAttribute('aria-expanded', 'true');
-      commissionPanel.setAttribute('aria-hidden', 'false');
+      commissionPanel.inert = false;
     }
   }
 
@@ -161,7 +194,8 @@
   var lightboxMainImg = document.getElementById('main-product-image');
 
   if (lightboxTrigger && lightboxMainImg) {
-    var lightbox;
+    var lightbox, lightboxClose;
+    var closeLabel = lightboxTrigger.getAttribute('data-close-label') || 'Close';
 
     function lightboxHiRes(src) {
       if (!src) return src;
@@ -171,9 +205,11 @@
     }
 
     function closeLightbox() {
-      if (lightbox) {
+      if (lightbox && lightbox.classList.contains('is-open')) {
         lightbox.classList.remove('is-open');
         document.body.style.overflow = '';
+        // After this key event ends, or the Enter that pressed Close would also press the photo.
+        setTimeout(function() { lightboxTrigger.focus(); }, 0);
       }
     }
 
@@ -183,22 +219,33 @@
         lightbox.className = 'lightbox color-ink';
         lightbox.setAttribute('role', 'dialog');
         lightbox.setAttribute('aria-modal', 'true');
-        lightbox.innerHTML =
-          '<button class="lightbox__close" type="button" aria-label="Close">Close ✕</button>' +
-          '<img alt="">';
+        lightboxClose = document.createElement('button');
+        lightboxClose.className = 'lightbox__close';
+        lightboxClose.type = 'button';
+        lightboxClose.textContent = closeLabel + ' ✕';
+        lightboxClose.setAttribute('aria-label', closeLabel);
+        lightbox.appendChild(lightboxClose);
+        lightbox.appendChild(document.createElement('img'));
         lightbox.addEventListener('click', closeLightbox);
         document.body.appendChild(lightbox);
       }
       var img = lightbox.querySelector('img');
       img.src = lightboxHiRes(lightboxMainImg.currentSrc || lightboxMainImg.src);
       img.alt = lightboxMainImg.alt || '';
+      lightbox.setAttribute('aria-label', img.alt);
       document.body.style.overflow = 'hidden';
-      requestAnimationFrame(function() { lightbox.classList.add('is-open'); });
+      requestAnimationFrame(function() {
+        lightbox.classList.add('is-open');
+        lightboxClose.focus();
+      });
     }
 
     lightboxTrigger.addEventListener('click', openLightbox);
     document.addEventListener('keydown', function(e) {
+      if (!lightbox || !lightbox.classList.contains('is-open')) return;
       if (e.key === 'Escape') closeLightbox();
+      // The close button is the dialog's only control: Tab stays on it (US-7.3).
+      if (e.key === 'Tab') { e.preventDefault(); lightboxClose.focus(); }
     });
   }
 
