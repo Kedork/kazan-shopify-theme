@@ -83,6 +83,7 @@
       "settings": {
         "eyebrow": "Shop",
         "heading": "Browse the Collections",
+        "card_cta": "View Collection",
         "columns": "3",
         "color_scheme": "cobalt"
       }
@@ -95,7 +96,7 @@
         "eyebrow": "The Studio",
         "heading": "About Kazan Studio",
         "text": "<p>Kazan Studio is the ceramic practice of Kevork Kazanjian, working in Los Angeles. Modular components assembled into faces, totems, and vessels that hold genuine presence in a room.</p><p>“Kazan” is drawn from Kazanjian — and from the kazan, the great cauldron of Armenian tradition.</p>",
-        "button_label": "Learn More",
+        "button_label": "About the studio",
         "button_link": "/pages/about",
         "color_scheme": "bone"
       }
