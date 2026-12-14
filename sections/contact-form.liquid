@@ -11,7 +11,7 @@
         {%- endif -%}
         {%- comment -%} The page's main heading when this is its first section (the Contact page), else a section heading. {%- endcomment -%}
         {%- if section.index == 1 -%}{%- assign heading_tag = 'h1' -%}{%- else -%}{%- assign heading_tag = 'h2' -%}{%- endif -%}
-        <{{ heading_tag }}>{{ section.settings.heading | default: 'Contact' }}</{{ heading_tag }}>
+        <{{ heading_tag }} class="h2">{{ section.settings.heading | default: 'Contact' }}</{{ heading_tag }}>
         {%- if section.settings.text != blank -%}
           <div>{{ section.settings.text }}</div>
         {%- endif -%}
