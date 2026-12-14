@@ -8,6 +8,8 @@
     {%- if section.settings.video != blank -%}
       {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true }}
     {%- elsif section.settings.image != blank -%}
+      {%- comment -%} Blank alt text (set in Files) stays alt="": the heading over the photo carries the meaning. {%- endcomment -%}
+      {%- assign hero_alt = section.settings.image.alt | default: '' -%}
       {{
         section.settings.image
         | image_url: width: 2400
@@ -16,7 +18,7 @@
           fetchpriority: 'high',
           sizes: '100vw',
           widths: '600, 900, 1200, 1600, 2000, 2400',
-          alt: section.settings.image.alt
+          alt: hero_alt
       }}
     {%- endif -%}
   </div>
