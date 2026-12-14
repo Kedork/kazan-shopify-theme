@@ -11,11 +11,13 @@
   "current": {
     "heading_font_family": "Bricolage Grotesque",
     "body_font_family": "Bricolage Grotesque",
-    "social_instagram": "https://www.instagram.com/studio.kazan",
-    "social_email": "",
+    "favicon": "shopify://shop_images/A-ink-on-chalk-512.png",
     "logo_max_width": 140,
-    "content_for_index": [],
+    "social_instagram": "https://www.instagram.com/studio.kazan",
+    "social_tiktok": "https://www.tiktok.com/@studio.kazan",
     "share_image": "shopify://shop_images/IMG_2449.jpg",
+    "social_email": "",
+    "content_for_index": [],
     "color_schemes": {
       "chalk": {
         "settings": {
