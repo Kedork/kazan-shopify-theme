@@ -5,13 +5,15 @@
 <section class="image-with-text{% if section.settings.layout == 'image_right' %} image-with-text--reverse{% endif %}">
   <div class="image-with-text__image">
     {%- if section.settings.image != blank -%}
-      <img
-        src="{{ section.settings.image | image_url: width: 1200 }}"
-        alt="{{ section.settings.image.alt | escape }}"
-        width="{{ section.settings.image.width }}"
-        height="{{ section.settings.image.height }}"
-        loading="lazy"
-      >
+      {{
+        section.settings.image
+        | image_url: width: 1600
+        | image_tag:
+          loading: 'lazy',
+          sizes: '(max-width: 900px) 100vw, 60vw',
+          widths: '400, 600, 800, 1200, 1600',
+          alt: section.settings.image.alt
+      }}
     {%- else -%}
       <div style="width: 100%; height: 100%; background-color: var(--scheme-hairline);"></div>
     {%- endif -%}

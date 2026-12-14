@@ -1831,6 +1831,21 @@ button:focus-visible,
     opacity: 1 !important;
     transform: none !important;
   }
+
+  /* The first section is on screen at load: show it at once instead of
+     waiting for theme.js, which runs after the page's other scripts. Holding
+     the opening heading back delayed the first meaningful paint (US-7.4). */
+  html.js #main > .shopify-section:first-child :is(
+    .hero__content, .featured-collection__header, .collection-list__header,
+    .collections-index__header, .collection-card, .image-with-text__content,
+    .rich-text, .newsletter .page-width, .collection-page__header,
+    .related-products__header, .faq-page__header, .faq-section,
+    .contact-section__info, .featured-collection .grid > *,
+    .collection-page .grid > *, .related-products .grid > *
+  ) {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

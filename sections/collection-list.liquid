@@ -19,21 +19,25 @@
           <a href="{{ collection.url }}" class="collection-card" {{ block.shopify_attributes }}>
             <div class="collection-card__image">
               {%- if collection.image != blank -%}
-                <img
-                  src="{{ collection.image | image_url: width: 1200 }}"
-                  alt="{{ collection.title | escape }}"
-                  width="{{ collection.image.width }}"
-                  height="{{ collection.image.height }}"
-                  loading="lazy"
-                >
+                {{
+                  collection.image
+                  | image_url: width: 1200
+                  | image_tag:
+                    loading: 'lazy',
+                    sizes: '(max-width: 900px) 100vw, 50vw',
+                    widths: '400, 600, 800, 1200',
+                    alt: collection.title
+                }}
               {%- elsif collection.products.first.featured_image != blank -%}
-                <img
-                  src="{{ collection.products.first.featured_image | image_url: width: 1200 }}"
-                  alt="{{ collection.title | escape }}"
-                  width="{{ collection.products.first.featured_image.width }}"
-                  height="{{ collection.products.first.featured_image.height }}"
-                  loading="lazy"
-                >
+                {{
+                  collection.products.first.featured_image
+                  | image_url: width: 1200
+                  | image_tag:
+                    loading: 'lazy',
+                    sizes: '(max-width: 900px) 100vw, 50vw',
+                    widths: '400, 600, 800, 1200',
+                    alt: collection.title
+                }}
               {%- endif -%}
             </div>
             <div class="collection-card__overlay">
