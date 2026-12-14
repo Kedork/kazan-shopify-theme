@@ -508,6 +508,8 @@ p:last-child {
   opacity: 1;
   visibility: visible;
   transform: none;
+  /* Visible at once when opening, so focus can move into it (US-7.3); the fade still runs. */
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s;
 }
 
 .mobile-nav a {
@@ -1766,6 +1768,7 @@ button:focus-visible,
 .lightbox.is-open {
   opacity: 1;
   visibility: visible;
+  transition: opacity 0.35s ease, visibility 0s;
 }
 
 .lightbox img {
