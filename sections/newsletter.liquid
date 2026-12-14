@@ -21,7 +21,7 @@
           class="form-input"
           placeholder="{{ section.settings.placeholder | default: 'Your email address' }}"
           required
-          aria-label="Email address"
+          aria-label="{{ 'newsletter.label' | t }}"
           autocomplete="email"
         >
         <button type="submit" class="btn btn--accent">
@@ -30,7 +30,7 @@
       </div>
 
       {%- if form.posted_successfully? -%}
-        <p style="color: var(--clay); margin-top: 1rem; font-size: 0.875rem;">Thank you for subscribing.</p>
+        <p style="color: var(--clay); margin-top: 1rem; font-size: 0.875rem;">{{ 'newsletter.success' | t }}</p>
       {%- endif -%}
       {%- if form.errors -%}
         <p style="color: #c44; margin-top: 1rem; font-size: 0.875rem;">{{ form.errors.translated_fields['email'] | capitalize }} {{ form.errors.messages['email'] }}</p>
@@ -78,17 +78,6 @@
       "id": "color_scheme",
       "label": "Color scheme",
       "info": "Brand guideline: a dark scheme (Cobalt or Ink) keeps the text legible.",
-      "default": "cobalt"
-    },
-    {
-      "type": "select",
-      "id": "ground",
-      "label": "Old background (no longer used)",
-      "info": "Replaced by the color scheme above; this no longer does anything and will be removed.",
-      "options": [
-        { "value": "cobalt", "label": "Cobalt" },
-        { "value": "ink", "label": "Ink (deep)" }
-      ],
       "default": "cobalt"
     }
   ],

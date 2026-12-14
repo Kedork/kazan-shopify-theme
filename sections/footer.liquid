@@ -8,7 +8,7 @@
       <div class="site-footer__brand">
         <div style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px;">
           {%- render 'logo-mark', variant: 'light' -%}
-          <span style="font-family: var(--font-heading); font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--scheme-text);">KAZAN STUDIO</span>
+          <span style="font-family: var(--font-heading); font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--scheme-text);">{{ settings.wordmark_text }}</span>
         </div>
         <p>{{ section.settings.footer_text }}</p>
       </div>
@@ -40,18 +40,10 @@
 
     <div class="site-footer__bottom">
       <span class="site-footer__copyright">
-        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ 'general.footer.rights_reserved' | t }}
       </span>
       <div style="display: flex; gap: 24px;">
-        {%- if settings.social_instagram != blank -%}
-          <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram" style="color: var(--scheme-text); opacity: 0.5;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <rect x="2" y="2" width="20" height="20" rx="5"/>
-              <circle cx="12" cy="12" r="5"/>
-              <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
-            </svg>
-          </a>
-        {%- endif -%}
+        {%- render 'social-icons' -%}
       </div>
     </div>
   </div>

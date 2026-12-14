@@ -37,16 +37,18 @@
               {%- endif -%}
             </div>
             <div class="collection-card__overlay">
-              <p class="collection-card__count">{{ collection.products_count }} {{ collection.products_count | pluralize: 'piece', 'pieces' }}</p>
+              <p class="collection-card__count">{{ 'products.piece_count' | t: count: collection.products_count }}</p>
               <h3 class="collection-card__title">{{ collection.title }}</h3>
-              <span class="collection-card__cta">View Collection</span>
+              {%- if section.settings.card_cta != blank -%}
+                <span class="collection-card__cta">{{ section.settings.card_cta }}</span>
+              {%- endif -%}
             </div>
           </a>
         {%- else -%}
           <div class="collection-card" {{ block.shopify_attributes }}>
             <div class="collection-card__image" style="background-color: var(--scheme-hairline);"></div>
             <div class="collection-card__overlay">
-              <h3 class="collection-card__title">Collection</h3>
+              <h3 class="collection-card__title">{{ 'general.placeholders.collection' | t }}</h3>
             </div>
           </div>
         {%- endif -%}
@@ -72,6 +74,12 @@
       "default": "Collections"
     },
     {
+      "type": "text",
+      "id": "card_cta",
+      "label": "Card link text",
+      "default": "View Collection"
+    },
+    {
       "type": "select",
       "id": "columns",
       "label": "Columns",
@@ -85,19 +93,6 @@
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "Color scheme",
-      "default": "cobalt"
-    },
-    {
-      "type": "select",
-      "id": "ground",
-      "label": "Old background (no longer used)",
-      "info": "Replaced by the color scheme above; this no longer does anything and will be removed.",
-      "options": [
-        { "value": "chalk", "label": "Chalk (light)" },
-        { "value": "bone", "label": "Bone (light)" },
-        { "value": "cobalt", "label": "Cobalt" },
-        { "value": "ink", "label": "Ink (deep)" }
-      ],
       "default": "cobalt"
     }
   ],

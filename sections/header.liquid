@@ -20,11 +20,34 @@
 >
   <div class="site-header__inner">
     <a href="{{ routes.root_url }}" class="site-header__logo" aria-label="{{ shop.name }}">
-      {%- render 'logo-mark', variant: logo_variant -%}
-      <span class="site-header__wordmark">KAZAN STUDIO</span>
+      {%- comment -%}
+        An uploaded logo replaces the built-in mark and wordmark. The dark-
+        background logo is used wherever the light mark would be, and falls
+        back to the main logo. Width comes from Theme settings > Logo &
+        favicon; the image is requested at 1x and 2x of that width.
+      {%- endcomment -%}
+      {%- liquid
+        assign logo_image = settings.logo
+        if logo_variant == 'light' and settings.logo_inverse != blank
+          assign logo_image = settings.logo_inverse
+        endif
+      -%}
+      {%- if logo_image != blank -%}
+        {%- liquid
+          assign logo_width = settings.logo_max_width | default: 140
+          assign logo_width_2x = logo_width | times: 2
+          assign logo_widths = logo_width | append: ', ' | append: logo_width_2x
+          assign logo_sizes = logo_width | append: 'px'
+          assign logo_alt = logo_image.alt | default: shop.name
+        -%}
+        {{- logo_image | image_url: width: logo_width_2x | image_tag: alt: logo_alt, widths: logo_widths, sizes: logo_sizes, loading: 'eager', class: 'site-header__logo-image' -}}
+      {%- else -%}
+        {%- render 'logo-mark', variant: logo_variant -%}
+        <span class="site-header__wordmark">{{ settings.wordmark_text }}</span>
+      {%- endif -%}
     </a>
 
-    <nav class="site-header__nav" aria-label="Main navigation">
+    <nav class="site-header__nav" aria-label="{{ 'general.accessibility.main_navigation' | t }}">
       {%- for link in section.settings.menu.links -%}
         {%- if link.links.size > 0 -%}
           {%- comment -%}
@@ -48,7 +71,7 @@
           <a href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}>{{ link.title }}</a>
         {%- endif -%}
       {%- endfor -%}
-      <a href="{{ routes.cart_url }}" class="site-header__cart" aria-label="Cart">
+      <a href="{{ routes.cart_url }}" class="site-header__cart" aria-label="{{ 'general.header.cart' | t }}">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M5 5H19L17 13H7L5 5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
           <path d="M5 5L4 1H1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -61,7 +84,7 @@
       </a>
     </nav>
 
-    <button class="mobile-menu-toggle" data-mobile-toggle aria-label="Open menu" aria-expanded="false">
+    <button class="mobile-menu-toggle" data-mobile-toggle aria-label="{{ 'general.accessibility.open_menu' | t }}" aria-expanded="false">
       <span></span>
       <span></span>
       <span></span>
@@ -69,7 +92,7 @@
   </div>
 </header>
 
-<nav class="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
+<nav class="mobile-nav" data-mobile-nav aria-label="{{ 'general.accessibility.mobile_navigation' | t }}">
   {%- for link in section.settings.menu.links -%}
     <a href="{{ link.url }}">{{ link.title }}</a>
     {%- comment -%}
@@ -80,7 +103,7 @@
       <a href="{{ child.url }}" class="mobile-nav__child">{{ child.title }}</a>
     {%- endfor -%}
   {%- endfor -%}
-  <a href="{{ routes.cart_url }}">Cart ({{ cart.item_count }})</a>
+  <a href="{{ routes.cart_url }}">{{ 'general.header.cart_with_count' | t: items: cart.item_count }}</a>
 </nav>
 
 {% schema %}
@@ -107,18 +130,6 @@
       "label": "Transparent over the hero",
       "info": "Clear until the page scrolls, then the scheme's background. Only use with a dark hero first on the page.",
       "default": false
-    },
-    {
-      "type": "select",
-      "id": "color_scheme",
-      "label": "Old color setting (no longer used)",
-      "info": "Replaced by the color scheme above; this no longer does anything and will be removed.",
-      "options": [
-        { "value": "light", "label": "Light" },
-        { "value": "dark", "label": "Dark" },
-        { "value": "transparent", "label": "Transparent" }
-      ],
-      "default": "light"
     }
   ]
 }

@@ -33,26 +33,26 @@
               {%- endif -%}
             </div>
             <span class="cart-item__price">{{ item.final_line_price | money_without_trailing_zeros }}</span>
-            <a href="{{ routes.cart_change_url }}?id={{ item.key }}&quantity=0" class="cart-item__remove" aria-label="Remove {{ item.title }}">
-              Remove
+            <a href="{{ routes.cart_change_url }}?id={{ item.key }}&quantity=0" class="cart-item__remove" aria-label="{{ 'cart.general.remove_item' | t: title: item.title }}">
+              {{ 'cart.general.remove' | t }}
             </a>
           </div>
         {%- endfor -%}
 
         <div class="cart-totals">
           <div class="cart-totals__row">
-            <span class="cart-totals__label">Subtotal</span>
+            <span class="cart-totals__label">{{ 'cart.general.subtotal' | t }}</span>
             <span class="cart-totals__value">{{ cart.total_price | money_without_trailing_zeros }}</span>
           </div>
           <div class="cart-totals__row">
-            <span class="cart-totals__label">Shipping</span>
-            <span class="cart-totals__value caption">Calculated at checkout</span>
+            <span class="cart-totals__label">{{ 'cart.general.shipping' | t }}</span>
+            <span class="cart-totals__value caption">{{ 'cart.general.shipping_note' | t }}</span>
           </div>
           <div class="cart-totals__row cart-totals__row--total">
-            <span class="cart-totals__label">Total</span>
+            <span class="cart-totals__label">{{ 'cart.general.total' | t }}</span>
             <span class="cart-totals__value">{{ cart.total_price | money_without_trailing_zeros }}</span>
           </div>
-          <button type="submit" name="checkout" class="btn btn--primary btn--full">Checkout</button>
+          <button type="submit" name="checkout" class="btn btn--primary btn--full">{{ 'cart.general.checkout' | t }}</button>
           <div class="text-center mt-1">
             <a href="{{ section.settings.empty_button_url | default: routes.all_products_collection_url }}" style="font-size: 0.8125rem;">{{ section.settings.continue_label }}</a>
           </div>
