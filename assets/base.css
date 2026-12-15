@@ -169,11 +169,6 @@ p:last-child {
   padding-bottom: 120px;
 }
 
-.section-padding--large {
-  padding-top: 160px;
-  padding-bottom: 160px;
-}
-
 /* Pages without a hero need extra top padding to clear the fixed nav */
 .template-page .section-padding:first-of-type {
   padding-top: 140px;
@@ -333,7 +328,7 @@ p:last-child {
   left: 0;
   right: 0;
   z-index: 1000;
-  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+  transition: background-color 0.4s ease;
 }
 
 .site-header__inner {
@@ -708,34 +703,6 @@ p:last-child {
 .product-card__price--sold {
   text-decoration: line-through;
   opacity: 0.5;
-}
-
-/* --- Collections Index Page --- */
-.collections-index {
-  padding-top: 120px;
-}
-
-.collections-index__header {
-  padding-bottom: 80px;
-}
-
-.collections-index__bands {
-  display: flex;
-  flex-direction: column;
-}
-
-.collection-card__description {
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
-  font-weight: 400;
-  color: var(--scheme-text);
-  line-height: 1.9;
-  opacity: 0.75;
-  margin-bottom: 2rem;
-}
-
-.collection-card__description p {
-  margin-bottom: 0;
 }
 
 /* --- Collection List --- */
@@ -1499,57 +1466,10 @@ p:last-child {
   margin-bottom: 60px;
 }
 
-/* --- Quantity Selector --- */
-.quantity-selector {
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid var(--scheme-hairline);
-}
-
-.quantity-selector button {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.125rem;
-  color: var(--scheme-text);
-  transition: background-color 0.2s ease;
-}
-
-.quantity-selector button:hover {
-  background-color: var(--scheme-hairline);
-}
-
-.quantity-selector input {
-  width: 50px;
-  height: 44px;
-  text-align: center;
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
-  font-weight: 400;
-  color: var(--scheme-text);
-  border: none;
-  border-left: 1px solid var(--scheme-hairline);
-  border-right: 1px solid var(--scheme-hairline);
-  background: transparent;
-  -moz-appearance: textfield;
-}
-
-.quantity-selector input::-webkit-outer-spin-button,
-.quantity-selector input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
 /* --- Utilities --- */
 .text-center { text-align: center; }
-.text-left { text-align: left; }
-.text-right { text-align: right; }
 .mt-1 { margin-top: 1rem; }
 .mt-2 { margin-top: 2rem; }
-.mb-1 { margin-bottom: 1rem; }
-.mb-2 { margin-bottom: 2rem; }
 .visually-hidden {
   position: absolute !important;
   width: 1px !important;
@@ -1560,14 +1480,6 @@ p:last-child {
   clip: rect(0, 0, 0, 0) !important;
   white-space: nowrap !important;
   border: 0 !important;
-}
-
-/* --- Divider --- */
-.section-divider {
-  border: none;
-  height: 1px;
-  background-color: var(--scheme-hairline);
-  margin: 0;
 }
 
 /* --- Cart Empty --- */
@@ -1600,11 +1512,6 @@ p:last-child {
     padding-bottom: 80px;
   }
 
-  .section-padding--large {
-    padding-top: 100px;
-    padding-bottom: 100px;
-  }
-
   .grid--3, .grid--4 {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1612,10 +1519,6 @@ p:last-child {
   /* Featured grid: 2-up on tablet */
   .featured-collection .grid--3 {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .collections-index__header {
-    padding-bottom: 60px;
   }
 
   /* Collection bands: stack on tablet */
@@ -1705,10 +1608,6 @@ p:last-child {
   .featured-collection .grid--3,
   .featured-collection .grid--2 {
     grid-template-columns: 1fr;
-  }
-
-  .collections-index__header {
-    padding-bottom: 40px;
   }
 
   .collection-card__overlay {
@@ -1824,7 +1723,6 @@ button:focus-visible,
   max-height: 88vh;
   width: auto;
   object-fit: contain;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
 }
 
 .lightbox__close {
@@ -1855,7 +1753,6 @@ button:focus-visible,
   html.js .hero__content,
   html.js .featured-collection__header,
   html.js .collection-list__header,
-  html.js .collections-index__header,
   html.js .collection-card,
   html.js .image-with-text__content,
   html.js .rich-text,
@@ -1884,7 +1781,7 @@ button:focus-visible,
      the opening heading back delayed the first meaningful paint (US-7.4). */
   html.js #main > .shopify-section:first-child :is(
     .hero__content, .featured-collection__header, .collection-list__header,
-    .collections-index__header, .collection-card, .image-with-text__content,
+.collection-card, .image-with-text__content,
     .rich-text, .newsletter .page-width, .collection-page__header,
     .related-products__header, .faq-page__header, .faq-section,
     .contact-section__info, .featured-collection .grid > *,
