@@ -80,5 +80,16 @@
   "newsletter": {
     "label": "Email address",
     "success": "Thank you for subscribing."
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search the site",
+    "placeholder": "Search pieces and pages",
+    "submit": "Search",
+    "results_count": {
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    },
+    "no_results": "No results for “{{ terms }}”. Try another word, or browse all work."
   }
 }
