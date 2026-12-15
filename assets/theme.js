@@ -153,7 +153,7 @@
   if ('IntersectionObserver' in window && !reduceMotion) {
     var SINGLES = [
       '.hero__content', '.featured-collection__header', '.collection-list__header',
-      '.collections-index__header', '.collection-card', '.image-with-text__content',
+      '.collection-card', '.image-with-text__content',
       '.rich-text', '.newsletter .page-width', '.collection-page__header',
       '.related-products__header', '.faq-page__header', '.faq-section',
       '.contact-section__info'
