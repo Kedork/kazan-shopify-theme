@@ -66,7 +66,7 @@
     {%- endif -%}
   </div>
   {%- assign heading_tag = heading_tag | default: 'h3' -%}
-  <{{ heading_tag }} class="product-card__title">{{ product.title }}</{{ heading_tag }}>
+  <{{ heading_tag }} class="product-card__title">{% render 'product-title', product: product %}</{{ heading_tag }}>
   {%- assign card_price = product.price | money_without_trailing_zeros -%}
   {%- if product.available -%}
     <span class="product-card__price">{{ card_price }}</span>
