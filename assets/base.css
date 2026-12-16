@@ -1049,6 +1049,14 @@ p:last-child {
   margin-bottom: 1.5rem;
 }
 
+/* The Commission block straight after the Buy button keeps the spacing it had
+   when the panel sat inside the button's box: the margins cancel above the
+   panel and the button's 1.5rem moves below it, open or closed (US-4.1). */
+.product-page__buy + .commission-panel {
+  margin-top: -1.5rem;
+  margin-bottom: 1.5rem;
+}
+
 /* --- Commission Panel --- */
 .commission-panel {
   max-height: 0;
