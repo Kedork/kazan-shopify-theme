@@ -42,7 +42,7 @@
       <div class="contact-section__form">
         {%- form 'contact', id: 'contact-form' -%}
           {%- if form.posted_successfully? -%}
-            <p style="color: var(--accent); margin-bottom: 1.5rem;">{{ 'contact.form.success' | t }}</p>
+            <p style="color: var(--scheme-label); margin-bottom: 1.5rem;">{{ 'contact.form.success' | t }}</p>
           {%- endif -%}
           {%- if form.errors -%}
             <p style="color: #c44; margin-bottom: 1.5rem;">{{ 'contact.form.error' | t }}</p>
