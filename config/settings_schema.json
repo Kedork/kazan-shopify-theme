@@ -16,7 +16,7 @@
       },
       {
         "type": "paragraph",
-        "content": "Your brand colors. Every color picker in the theme shows these as swatches, so pick a swatch instead of typing a hex value. A color picked from the palette stays linked: change it here and every scheme and setting using it updates. Cobalt is the signature ground; Ink is the deepest ground and text on light; Butter and Coral are punctuation only, never section-sized fills; Chalk and Bone carry type. Up to 20 colors."
+        "content": "Your brand colors. Every color picker in the theme shows these as swatches, so pick a swatch instead of typing a hex value. A color picked from the palette stays linked: change it here and every scheme and setting using it updates. Cobalt is the signature ground; Ink is the deepest ground and text on light; Celadon (the butter swatch) and Terracotta (the coral swatch) are punctuation only, never section-sized fills; Chalk and Bone carry type. Up to 20 colors."
       },
       {
         "type": "color_palette",
@@ -24,8 +24,8 @@
         "default": {
           "cobalt": "#1E3CAE",
           "ink": "#16297A",
-          "butter": "#E6CF45",
-          "coral": "#E8736A",
+          "butter": "#A9D4BD",
+          "coral": "#AC4421",
           "bone": "#ECE4D0",
           "chalk": "#F5F1E9"
         }
@@ -36,7 +36,7 @@
       },
       {
         "type": "paragraph",
-        "content": "Every section picks one of these schemes. Edit a scheme and every section using it changes. The editor numbers them: Scheme 1 is Chalk, 2 is Bone, 3 is Cobalt, 4 is Ink. Readable pairs: Ink on Chalk or Bone; Cobalt on Chalk or Bone; Bone or Butter on Cobalt or Ink. Coral on any brand ground is too faint for small text. Only Schemes 3 and 4 (Cobalt and Ink) carry the speckle grain; a scheme you add has none."
+        "content": "Every section picks one of these schemes. Edit a scheme and every section using it changes. The editor numbers them: Scheme 1 is Chalk, 2 is Bone, 3 is Cobalt, 4 is Ink. The background decides the accent: Celadon on Cobalt or Ink, Terracotta on Chalk or Bone, never the other way round. Readable pairs: Ink, Cobalt or Terracotta on Chalk or Bone; Chalk, Bone or Celadon on Cobalt or Ink. Only Schemes 3 and 4 (Cobalt and Ink) carry the speckle grain; a scheme you add has none."
       },
       {
         "type": "color_scheme_group",
@@ -103,8 +103,8 @@
             "type": "color",
             "id": "hairline",
             "label": "Hairlines",
-            "default": "{{ settings.colors.bone }}",
-            "info": "Input borders, dividers and empty-image placeholders."
+            "default": "{{ settings.colors.ink }}",
+            "info": "Input borders and dividers. Match the text color: Ink on light schemes, Bone on dark ones."
           },
           {
             "type": "color",

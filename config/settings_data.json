@@ -49,7 +49,7 @@
           "button_label": "{{ settings.colors.bone }}",
           "button_hover": "{{ settings.colors.cobalt }}",
           "secondary_button": "{{ settings.colors.ink }}",
-          "hairline": "{{ settings.colors.bone }}",
+          "hairline": "{{ settings.colors.ink }}",
           "panel": "{{ settings.colors.bone }}"
         }
       },
@@ -64,7 +64,7 @@
           "button_label": "{{ settings.colors.bone }}",
           "button_hover": "{{ settings.colors.cobalt }}",
           "secondary_button": "{{ settings.colors.ink }}",
-          "hairline": "{{ settings.colors.bone }}",
+          "hairline": "{{ settings.colors.ink }}",
           "panel": "{{ settings.colors.bone }}"
         }
       },
