@@ -43,6 +43,13 @@
     "piece_count": {
       "one": "{{ count }} piece",
       "other": "{{ count }} pieces"
+    },
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "commission_this_piece": "Commission This Piece",
+      "not_available_for_commission": "Not Available for Commission",
+      "send_commission_request": "Send Commission Request",
+      "view_image": "View image {{ number }}"
     }
   },
   "blocks": {

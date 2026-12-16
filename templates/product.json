@@ -11,6 +11,40 @@
   "sections": {
     "main": {
       "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "commission": {
+          "type": "commission",
+          "settings": {}
+        },
+        "specs": {
+          "type": "specs",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "description",
+        "buy_buttons",
+        "commission",
+        "specs"
+      ],
       "settings": {
         "related_columns": "3",
         "color_scheme": "chalk"
