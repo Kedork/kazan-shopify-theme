@@ -86,7 +86,8 @@
               {%- if product.available -%}
                 <p class="product-page__price" data-product-price {{ block.shopify_attributes }}>{{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }}</p>
               {%- else -%}
-                <p class="product-page__price product-page__price--sold" {{ block.shopify_attributes }}>{{ product.price | money_without_trailing_zeros }}</p>
+                {%- assign sold_price = product.price | money_without_trailing_zeros -%}
+                <p class="product-page__price product-page__price--sold" {{ block.shopify_attributes }}>{{ 'products.sold_price' | t: price: sold_price }}</p>
               {%- endif -%}
 
             {%- when 'description' -%}

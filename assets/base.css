@@ -131,7 +131,7 @@ p:last-child {
 
 .eyebrow {
   font-family: var(--font-heading);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.3em;
@@ -285,7 +285,7 @@ p:last-child {
 .form-label {
   display: block;
   font-family: var(--font-heading);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.2em;
@@ -374,7 +374,7 @@ p:last-child {
 
 .site-header__nav a {
   font-family: var(--font-heading);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.2em;
@@ -451,7 +451,7 @@ p:last-child {
   background: var(--scheme-label);
   color: var(--scheme-bg);
   font-family: var(--font-body);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 400;
   width: 18px;
   height: 18px;
@@ -537,7 +537,7 @@ p:last-child {
 
 .site-footer__heading {
   font-family: var(--font-heading);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.3em;
@@ -669,7 +669,7 @@ p:last-child {
   top: 12px;
   left: 12px;
   font-family: var(--font-heading);
-  font-size: 0.5625rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -699,10 +699,10 @@ p:last-child {
   color: var(--scheme-label);
 }
 
-/* Sold pieces keep a struck-through price to signal value (§08) */
+/* Sold pieces keep their price, marked "Sold" in the text color. Not struck through: that reads as a discount. */
 .product-card__price--sold {
-  text-decoration: line-through;
-  opacity: 0.5;
+  color: var(--scheme-text);
+  font-weight: 400;
 }
 
 /* --- Collection List --- */
@@ -766,7 +766,7 @@ p:last-child {
 
 .collection-card__count {
   font-family: var(--font-heading);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.3em;
@@ -786,7 +786,7 @@ p:last-child {
 
 .collection-card__cta {
   font-family: var(--font-heading);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.2em;
@@ -990,7 +990,7 @@ p:last-child {
 
 .product-page__breadcrumb {
   font-family: var(--font-heading);
-  font-size: 0.5625rem;
+  font-size: 0.6875rem;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.2em;
@@ -1020,8 +1020,8 @@ p:last-child {
 }
 
 .product-page__price--sold {
-  text-decoration: line-through;
-  opacity: 0.5;
+  color: var(--scheme-text);
+  font-weight: 400;
 }
 
 .product-page__description {
@@ -1045,7 +1045,7 @@ p:last-child {
 
 .product-page__meta-label {
   font-family: var(--font-heading);
-  font-size: 0.5625rem;
+  font-size: 0.6875rem;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.2em;
@@ -1109,7 +1109,7 @@ p:last-child {
 
 .commission-detail__label {
   font-family: var(--font-heading);
-  font-size: 0.5625rem;
+  font-size: 0.6875rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--scheme-label);
@@ -1268,7 +1268,7 @@ p:last-child {
 
 .collection-page__sort {
   font-family: var(--font-heading);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   text-transform: uppercase;
   letter-spacing: 0.15em;
   color: var(--scheme-text);
@@ -1372,7 +1372,7 @@ p:last-child {
 
 .cart-item__remove {
   font-family: var(--font-heading);
-  font-size: 0.5625rem;
+  font-size: 0.6875rem;
   text-transform: uppercase;
   letter-spacing: 0.15em;
   color: var(--scheme-text);
@@ -1409,7 +1409,7 @@ p:last-child {
 
 .cart-totals__label {
   font-family: var(--font-heading);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.15em;
@@ -1453,7 +1453,7 @@ p:last-child {
 
 .contact-detail__label {
   font-family: var(--font-heading);
-  font-size: 0.5625rem;
+  font-size: 0.6875rem;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.2em;
@@ -1600,6 +1600,24 @@ p:last-child {
   }
 }
 
+/* The menu needs about 930px beside the mark. Tighten it first, then hand over
+   to the mobile menu before links wrap or the cart leaves the screen. */
+@media (max-width: 1100px) {
+  .site-header__nav {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 960px) {
+  .site-header__nav {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+  }
+}
+
 @media (max-width: 600px) {
   .page-width {
     padding: 0 20px;
@@ -1607,14 +1625,6 @@ p:last-child {
 
   .site-header__inner {
     padding: 14px 20px;
-  }
-
-  .site-header__nav {
-    display: none;
-  }
-
-  .mobile-menu-toggle {
-    display: flex;
   }
 
   .section-padding {
@@ -1769,7 +1779,7 @@ button:focus-visible,
   top: 24px;
   right: 28px;
   font-family: var(--font-heading);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.2em;
