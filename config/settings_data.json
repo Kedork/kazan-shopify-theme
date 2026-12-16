@@ -17,6 +17,25 @@
     "social_tiktok": "https://www.tiktok.com/@studio.kazan",
     "share_image": "shopify://shop_images/IMG_2449.jpg",
     "social_email": "",
+    "sections": {
+      "main-gift-card": {
+        "type": "main-gift-card",
+        "settings": {
+          "eyebrow": "A gift for you",
+          "heading": "Something made by hand",
+          "text": "<p>Someone thought of you. Use this card on anything in the studio: a one-off piece, a set or a future release.</p>",
+          "instructions": "Enter this code at checkout to use your gift card.",
+          "button_label": "Shop the studio",
+          "footer_text": "Kazan Studio · Los Angeles",
+          "image": "shopify://shop_images/option-2-closeup-white.jpg",
+          "show_qr": true,
+          "qr_caption": "In person? Show this at the register.",
+          "color_scheme": "cobalt",
+          "card_color_scheme": "bone",
+          "logo_variant": "light"
+        }
+      }
+    },
     "content_for_index": [],
     "color_schemes": {
       "chalk": {
