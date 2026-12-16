@@ -30,11 +30,39 @@
         },
         "commission": {
           "type": "commission",
-          "settings": {}
+          "settings": {
+            "intro_assembly": "A commissioned <em>[form]</em> is built in the same form as <em>[product]</em>, in a glaze combination of its own. Each pairing of number and glaze is made once, and this one will not be made again.",
+            "intro": "A commissioned piece will share the same form, technique, and a new glaze as <em>[product]</em> — but the kiln makes each piece its own. Exact replication isn't possible, and that's part of the work.",
+            "deposit_label": "Deposit",
+            "deposit_value": "[deposit] (50% upfront)",
+            "timeline_label": "Timeline",
+            "timeline_value": "2–4 weeks",
+            "balance_label": "Balance",
+            "balance_value": "[deposit] due before shipping",
+            "note": "Once your request is received, you'll be sent a secure payment invoice for the deposit. Work begins when payment clears.",
+            "email_subject": "Commission Request: [product]",
+            "message": "I'd like to commission a piece similar to [product]. I understand a deposit of [deposit] is required to begin, with the remaining [deposit] due before shipping.",
+            "success": "Your commission request has been received. You'll get a payment invoice by email within 24 hours — work begins once the deposit clears."
+          }
         },
         "specs": {
           "type": "specs",
-          "settings": {}
+          "settings": {
+            "show_material": true,
+            "label_material": "Material",
+            "show_glaze": true,
+            "label_glaze": "Glaze",
+            "show_technique": true,
+            "label_technique": "Technique",
+            "show_edition": true,
+            "label_edition": "Edition",
+            "show_dimensions": true,
+            "label_dimensions": "Dimensions",
+            "show_year": true,
+            "label_year": "Year",
+            "show_weight": true,
+            "label_weight": "Weight"
+          }
         }
       },
       "block_order": [
@@ -46,8 +74,12 @@
         "specs"
       ],
       "settings": {
-        "related_columns": "3",
-        "color_scheme": "chalk"
+        "color_scheme": "chalk",
+        "breadcrumb_label": "Work",
+        "show_related": true,
+        "related_eyebrow": "More Work",
+        "related_heading": "Related Pieces",
+        "related_columns": "3"
       }
     }
   },
