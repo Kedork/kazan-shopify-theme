@@ -34,9 +34,9 @@
     }
   },
   "products": {
+    "sold_price": "Sold · {{ price }}",
     "badges": {
       "new": "New",
-      "edition": "Edition",
       "sold": "Sold",
       "commission": "Commission"
     },
