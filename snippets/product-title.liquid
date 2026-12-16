@@ -1,0 +1,9 @@
+{%- comment -%}
+  Product name with its optional Subtitle (product metafield custom.subtitle)
+  smaller beneath it. With no Subtitle, only the name is shown. Both sit inside
+  the same heading, so search engines and screen readers get the full text.
+  Usage (inside a heading): {% render 'product-title', product: product %}
+{%- endcomment -%}
+{%- assign subtitle = product.metafields.custom.subtitle.value -%}
+{{ product.title }}
+{%- if subtitle != blank %} <span class="product-title__subtitle">{{ subtitle | escape }}</span>{% endif -%}
