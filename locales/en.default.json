@@ -103,5 +103,23 @@
     "custom_liquid": {
       "empty": "Paste an embed code or Liquid in this section’s settings. Nothing shows on the live site while it is empty."
     }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Your {{ value }} gift card for {{ shop }}",
+      "subtext": "Your gift card, ready to use.",
+      "card_label": "Gift card",
+      "message_heading": "A note for you",
+      "disabled": "Disabled",
+      "expired": "Expired {{ expiry }}",
+      "expires_on": "Use by {{ expiry }}",
+      "remaining_html": "{{ balance }} left to spend",
+      "code_label": "Code",
+      "copy_code": "Copy code",
+      "copy_code_success": "Code copied",
+      "qr_image_alt": "QR code for this gift card. Scan it at the register to pay with it.",
+      "print_gift_card": "Print",
+      "add_to_apple_wallet": "Add to Apple Wallet"
+    }
   }
 }
