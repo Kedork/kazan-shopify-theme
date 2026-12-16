@@ -188,6 +188,8 @@
 
 .gift-card__copy {
   margin-left: auto;
+  /* The scheme's Link color (Coral on Chalk) is too faint for a small label. */
+  color: var(--scheme-heading);
 }
 
 .gift-card__instructions {
