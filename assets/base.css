@@ -1694,6 +1694,23 @@ button:focus-visible,
   }
 }
 
+/* --- Store policy pages ---
+   Shopify renders /policies/* itself (no theme template), so the title sat
+   under the fixed header and the text ran into the footer. Clear the header
+   using its real height (--header-h from theme.js) and leave room above the
+   footer, matching .section-padding. */
+.shopify-policy__container {
+  padding-top: calc(var(--header-h, 80px) + 60px);
+  padding-bottom: 120px;
+}
+
+@media (max-width: 900px) {
+  .shopify-policy__container {
+    padding-top: calc(var(--header-h, 80px) + 32px);
+    padding-bottom: 80px;
+  }
+}
+
 /* --- Product image lightbox (delivers the zoom the cursor promises) --- */
 .lightbox {
   position: fixed;
