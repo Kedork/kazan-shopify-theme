@@ -867,6 +867,20 @@ p:last-child {
   line-height: 2;
 }
 
+/* --- Custom Liquid (US-5.1) ---
+   Pasted embeds (maps, newsletter forms) often carry a fixed pixel width;
+   keep them inside the page on phones. */
+.custom-liquid iframe,
+.custom-liquid video,
+.custom-liquid img {
+  max-width: 100%;
+}
+
+.custom-liquid__empty {
+  text-align: center;
+  opacity: 0.7;
+}
+
 /* --- Newsletter --- */
 .newsletter {
   text-align: center;

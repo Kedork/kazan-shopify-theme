@@ -1,0 +1,44 @@
+{%- comment -%}
+  Kazan Studio — Custom Liquid Section (US-5.1)
+  Holds pasted embed code (a newsletter form, a map) or a small Liquid snippet.
+  Renders nothing on the storefront while the code box is empty.
+{%- endcomment -%}
+
+{%- if section.settings.custom_liquid != blank -%}
+  <section class="custom-liquid section-padding scheme color-{{ section.settings.color_scheme.id }}">
+    <div class="page-width">
+      {{ section.settings.custom_liquid }}
+    </div>
+  </section>
+{%- elsif request.design_mode -%}
+  <section class="custom-liquid section-padding scheme color-{{ section.settings.color_scheme.id }}">
+    <div class="page-width">
+      <p class="custom-liquid__empty">{{ 'sections.custom_liquid.empty' | t }}</p>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Custom Liquid",
+  "settings": [
+    {
+      "type": "liquid",
+      "id": "custom_liquid",
+      "label": "Embed code or Liquid",
+      "info": "Paste an embed code, such as a newsletter form or a map, or a small Liquid snippet."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "chalk"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Liquid"
+    }
+  ]
+}
+{% endschema %}
