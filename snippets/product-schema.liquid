@@ -10,6 +10,15 @@
   Dimensions come from three number metafields (custom.height / width / depth,
   in inches) and are published as separate QuantitativeValues. Each is emitted
   only when set, so a piece with no measurements publishes no size at all.
+
+  The offer also carries the store's return policy and shipping details, which
+  Google's merchant listings read. The numbers come from the "Search listings"
+  group in theme settings, whose defaults match the Refund and Shipping
+  policies of Dec 15 2026: 7 days to request a return, free return label by
+  mail, US only, $25 shipping under $500 and free from $500, ships within 2
+  business days, UPS Ground 1 to 5 business days. When a policy changes,
+  change those settings too. Gift cards can't be returned and aren't shipped,
+  so they publish a no-returns policy and no shipping details.
 {%- endcomment -%}
 
 {%- liquid
@@ -27,6 +36,23 @@
   assign technique = product.metafields.custom.technique.value
   assign dim_keys = 'height,width,depth' | split: ','
   assign year = product.metafields.custom.year.value
+
+  assign return_days = settings.listing_return_days | default: 7
+  assign shipping_rate = settings.listing_shipping_rate | default: 25
+  assign free_shipping_from = settings.listing_free_shipping_from | default: 500
+  assign handling_days_max = settings.listing_handling_days_max | default: 2
+  assign transit_days_min = settings.listing_transit_days_min | default: 1
+  assign transit_days_max = settings.listing_transit_days_max | default: 5
+
+  assign offer_shipping_rate = shipping_rate
+  assign free_shipping_from_cents = free_shipping_from | times: 100
+  if free_shipping_from > 0 and product.price >= free_shipping_from_cents
+    assign offer_shipping_rate = 0
+  endif
+
+  if shop.refund_policy != blank
+    assign return_policy_url = shop.refund_policy.url | prepend: shop.url
+  endif
 -%}
 
 <script type="application/ld+json">
@@ -88,7 +114,63 @@
       "seller": {
         "@type": "Organization",
         "name": {{ shop.name | json }}
-      }
+      },
+      {%- if product.gift_card? -%}
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "US",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+        }
+      {%- else -%}
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "US",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": {{ return_days | json }},
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+          {%- if return_policy_url != blank -%},
+            "merchantReturnLink": {{ return_policy_url | json }}
+          {%- endif %}
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": {{ offer_shipping_rate | json }},
+            "currency": {{ shop.currency | json }}
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "US"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": {{ handling_days_max | json }},
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": {{ transit_days_min | json }},
+              "maxValue": {{ transit_days_max | json }},
+              "unitCode": "DAY"
+            },
+            "businessDays": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "https://schema.org/Monday",
+                "https://schema.org/Tuesday",
+                "https://schema.org/Wednesday",
+                "https://schema.org/Thursday",
+                "https://schema.org/Friday"
+              ]
+            }
+          }
+        }
+      {%- endif -%}
     }
   }
 </script>
