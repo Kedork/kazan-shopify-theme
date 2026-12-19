@@ -252,5 +252,61 @@
         "info": "Shown when a link is shared on social. Must be a raster image (JPG/PNG) — most platforms will not render an SVG, so the logo cannot serve here. A page can override this with a custom.share_image metafield."
       }
     ]
+  },
+  {
+    "name": "Search listings",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Google reads these from every product page to show your returns and shipping in search results. Keep them in step with your Refund and Shipping policies (Settings > Policies in Shopify admin). Gift cards always show as not returnable and not shipped."
+      },
+      {
+        "type": "header",
+        "content": "Returns"
+      },
+      {
+        "type": "number",
+        "id": "listing_return_days",
+        "label": "Days to request a return",
+        "default": 7,
+        "info": "Counted from delivery. Returns are shown as by mail with a free label."
+      },
+      {
+        "type": "header",
+        "content": "Shipping (US only)"
+      },
+      {
+        "type": "number",
+        "id": "listing_shipping_rate",
+        "label": "Shipping rate",
+        "default": 25,
+        "info": "In your store currency."
+      },
+      {
+        "type": "number",
+        "id": "listing_free_shipping_from",
+        "label": "Free shipping from",
+        "default": 500,
+        "info": "Pieces priced at or above this ship free. Use 0 if there's no free shipping."
+      },
+      {
+        "type": "number",
+        "id": "listing_handling_days_max",
+        "label": "Ships within (business days)",
+        "default": 2
+      },
+      {
+        "type": "number",
+        "id": "listing_transit_days_min",
+        "label": "Delivery takes at least (business days)",
+        "default": 1
+      },
+      {
+        "type": "number",
+        "id": "listing_transit_days_max",
+        "label": "Delivery takes at most (business days)",
+        "default": 5
+      }
+    ]
   }
 ]
